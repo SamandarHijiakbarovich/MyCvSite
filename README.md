@@ -9,7 +9,7 @@ Render.com'da joylashtirilgan va **mamasoatovsamandar.uz** domenida ishlaydi.
 | --- | --- |
 | `/` | Bosh sahifa — tanishtiruv, statistika, ijtimoiy tarmoqlar, CyberLab kanali bloki |
 | `/about` | Men haqimda — tajriba, ta'lim, yutuqlar |
-| `/projects` | Loyihalar — qidiruv va yo'nalish bo'yicha filtr bilan 17 ta loyiha |
+| `/projects` | Loyihalar — qidiruv va yo'nalish bo'yicha filtr bilan 19 ta loyiha |
 | `/skills` | Ko'nikmalar — backend, ma'lumotlar bazasi va kiberxavfsizlik |
 | `/services` | Xizmatlar |
 | `/cyberlab` | CyberLab kanali — mavzular, post formatlari, FAQ va obuna |
@@ -55,7 +55,7 @@ Yangi loyiha qo'shish uchun faqat bitta joy o'zgartiriladi —
 ```csharp
 new ProjectModel
 {
-    Id = 18,
+    Id = 20,
     Title = "Yangi loyiha",
     Tagline = "Qisqa shior",
     Category = "Web",              // Web | Backend | AI | Mobil | Bot | Xavfsizlik | Frontend | Konsol

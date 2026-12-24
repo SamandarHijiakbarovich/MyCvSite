@@ -129,7 +129,8 @@ namespace MyCvSite.Services
                     Description = "Elektronika do'koni uchun marketplace MVP: katalog, savat, to'lov (mock), yetkazib berish va admin panel. Clean Architecture qatlamlari va JWT asosida qurilgan.",
                     ImageUrl = "images/projects/marketplace.webp",
                     Technologies = new[] { "ASP.NET Core 9", "Clean Architecture", "React", "TypeScript", "PostgreSQL", "JWT" },
-                    GithubUrl = "https://github.com/SamandarHijiakbarovich/MarketPlace"
+                    GithubUrl = "https://github.com/SamandarHijiakbarovich/MarketPlace",
+                    LiveDemoUrl = "https://market-place-xi-neon.vercel.app"
                 },
                 new ProjectModel
                 {
@@ -234,6 +235,33 @@ namespace MyCvSite.Services
                     ImageUrl = "images/projects/totalcmd.webp",
                     Technologies = new[] { "C#", ".NET", "OOP", "File System API" },
                     GithubUrl = "https://github.com/SamandarHijiakbarovich/TotalCommanderConsoleApp"
+                },
+                new ProjectModel
+                {
+                    Id = 18,
+                    Title = "Tasvir.uz",
+                    Tagline = "O'qituvchilar uchun vizual platforma",
+                    Category = "Web",
+                    IsFeatured = true,
+                    Status = "MVP",
+                    Description = "O'qituvchilarga o'quv materialini infografika, sxema, diagramma va aqliy xaritaga aylantirishni o'rgatadigan platforma. Studiya, akademiya, guruhlar va diagnostika modullari; modulli monolit va API Gateway asosida.",
+                    ImageUrl = "images/projects/tasvir.webp",
+                    Technologies = new[] { "ASP.NET Core 10", "Next.js 16", "React 19", "TypeScript", "YARP Gateway", "EF Core", "Clean Architecture" },
+                    GithubUrl = "https://github.com/SamandarHijiakbarovich/tasvir.uz",
+                    LiveDemoUrl = "https://tasvir-uz.vercel.app"
+                },
+                new ProjectModel
+                {
+                    Id = 19,
+                    Title = "Hujjat Qidiruv",
+                    Tagline = "PDF ichidan ma'no bo'yicha qidiruv",
+                    Category = "AI",
+                    IsFeatured = true,
+                    Status = "Tayyor",
+                    Description = "O'zbek tilidagi PDF hujjatlardan so'rovga ma'no jihatidan eng yaqin sahifalarni topuvchi veb-ilova. Lotin va kirill yozuvlarini o'zaro moslaydi, skanerlangan sahifalarni OCR orqali o'qiydi va internetsiz ishlaydi.",
+                    ImageUrl = "images/projects/hujjatqidiruv.webp",
+                    Technologies = new[] { "Python", "Django", "Sentence Transformers", "PyMuPDF", "Tesseract OCR", "Docker" },
+                    GithubUrl = "https://github.com/SamandarHijiakbarovich/Hujjat-qidiruv"
                 }
             };
         }
