@@ -1,0 +1,179 @@
+/* ==========================================================================
+   QISHKI MAVZU
+   Faqat <html data-season="winter"> bo'lganda ishlaydi (App.razor ga qarang).
+   Sahifalarning o'z uslublari o'zgarmagan: bu fayl ularni ustidan bosadi.
+   ========================================================================== */
+
+html[data-season="winter"] {
+    --w-ice: #7dd3fc;
+    --w-frost: #bae6fd;
+    --w-muted: #b3c5da;
+    --w-line: rgba(186, 230, 253, 0.2);
+    --w-panel: rgba(13, 34, 60, 0.88);
+    --w-text-grad: linear-gradient(90deg, #7dd3fc, #e0f2fe);
+    --w-btn-grad: linear-gradient(135deg, #0369a1, #0284c7);
+    --w-cap: url("../images/winter/snowcap.svg");
+
+    /* Sahifalar ichidagi mavjud o'zgaruvchilar */
+    --c-bg: #081a30;
+    --c-side: rgba(6, 20, 38, 0.94);
+    --c-accent: #38bdf8;
+    --c-accent-glow: rgba(56, 189, 248, 0.35);
+    --c-subtext: var(--w-muted);
+    --border: rgba(186, 230, 253, 0.13);
+    --grad: var(--w-btn-grad);
+    --gradient-primary: linear-gradient(90deg, #38bdf8, #e0f2fe);
+    --color-background: #081a30;
+    --cyber-blue: #38bdf8;
+    --cyber-purple: #7dd3fc;
+    --dark-bg: #0b2440;
+    --bg-dark: transparent;
+    --bg-deep: transparent;
+    --card-bg: #0f2a48;
+    --card-dark: #0f2a48;
+    --accent-blue: #0284c7;
+    --accent-purple: #0369a1;
+    --text-muted: var(--w-muted);
+    --text-dim: var(--w-muted);
+}
+
+/* ---------- Orqa fon: qish oqshomi, qorli tepaliklar ---------- */
+html[data-season="winter"] body { background: #081a30; }
+
+html[data-season="winter"] .bg-visuals {
+    background: linear-gradient(180deg, #071629 0%, #0c2747 55%, #1b4469 100%);
+}
+
+html[data-season="winter"] .bg-visuals::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 420px;
+    background: url("../images/winter/hills.svg") center bottom repeat-x;
+}
+
+html[data-season="winter"] .orb-1 { background: #38bdf8; opacity: 0.12; }
+html[data-season="winter"] .orb-2 { display: none; }
+
+/* Sahifa foni shaffof bo'lsin: qor va tepaliklar ko'rinadi */
+html[data-season="winter"] :is(.main-content, .hero-wrapper, .about-wrapper, .contact-wrapper, .services-wrapper, .projects-page, .skills-page-wrapper, .cyberlab-page, .cl-hero, .cl-section-alt, .cyberlab-section) {
+    background: transparent;
+}
+
+html[data-season="winter"] .glass-container {
+    background: rgba(8, 26, 48, 0.42);
+    backdrop-filter: none;
+}
+
+html[data-season="winter"] :is(.blob-glow, .ambient-light, .bg-glow, .contact-wrapper .glow-orb, .skills-page-wrapper .glow-orb, .glow-orb-secondary, .ambient-glow, .cl-glow, .cyberlab-glow, .cl-final-glow) {
+    display: none;
+}
+
+html[data-season="winter"] .cl-channel-card::before { display: none; }
+
+/* Qor kanvasi: fon ustida, matn ostida */
+html[data-season="winter"] .snow-canvas {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+html[data-season="winter"].snow-off .snow-canvas { display: none; }
+
+/* ---------- Matn ---------- */
+html[data-season="winter"] :is(.gradient-text, .highlight-gradient, .highlight-text, .cl-title-gradient, .stat-value) {
+    background-image: var(--w-text-grad);
+    filter: none;
+}
+
+html[data-season="winter"] :is(.hero-bio, .stat-lab, .period, .info-note, .tagline, .text-muted-custom, .tech-badge-card small, .cl-muted) {
+    color: var(--w-muted);
+}
+
+html[data-season="winter"] :is(.highlight, .stat-num, .section-heading, .badges-title, .currency, .feature-list i, .timeline-company, .cl-format > i, .cl-faq-item summary i, .cl-final-icon, .cyberlab-tagline, .cyberlab-services i, .github-cta-icon, .role-text i, .cyberlab-btn i, .info-icon-box) {
+    color: var(--w-ice) !important;
+}
+
+html[data-season="winter"] .cl-lead strong { color: var(--w-frost); }
+
+/* ---------- Yorliqlar ---------- */
+html[data-season="winter"] :is(.cyber-badge, .page-badge, .cl-badge, .cl-chips span, .cyberlab-topics span, .category-chip, .timeline-tags span, .timeline-period, .cyberlab-social, .cyberlab-btn, .nav-card-cyberlab .nav-icon) {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(125, 211, 252, 0.34);
+    color: var(--w-frost);
+}
+
+html[data-season="winter"] :is(.pulse-icon, .timeline-dot.active) {
+    background: var(--w-ice);
+    border-color: var(--w-ice);
+    box-shadow: 0 0 10px rgba(125, 211, 252, 0.6);
+}
+
+/* ---------- Tugmalar ---------- */
+html[data-season="winter"] :is(.btn-cyber-primary .btn-inner, .about-wrapper .btn-cyber-primary, .cyber-submit-btn, .featured-btn, .featured-badge:not(.project-card .featured-badge), .btn-cyber-contact, .cl-btn-primary, .cl-channel-join, .cyberlab-join, .cl-avatar, .cl-benefit-icon, .cyberlab-badge, .filter-chip.active, .btn-cyber-primary-sm, .nav-card-cyberlab:hover .nav-icon, .nav-card-cyberlab.active .nav-icon) {
+    background: var(--w-btn-grad);
+    box-shadow: 0 10px 26px rgba(2, 132, 199, 0.3);
+    color: #fff;
+}
+
+html[data-season="winter"] .btn-cyber-primary { box-shadow: none; }
+
+html[data-season="winter"] :is(.btn-cyber-outline .btn-inner, .about-wrapper .btn-cyber-outline) {
+    background: rgba(8, 26, 48, 0.7);
+    border-color: rgba(125, 211, 252, 0.5);
+}
+
+/* ---------- Bezak chiziqlari ---------- */
+html[data-season="winter"] :is(.cl-line, .divider-glow, .divider-cyber, .header-line, .progress-container .progress-fill) {
+    background: linear-gradient(90deg, #38bdf8, #e0f2fe);
+    box-shadow: none;
+}
+
+html[data-season="winter"] .timeline::before { background: linear-gradient(to bottom, #7dd3fc, #38bdf8, transparent); }
+html[data-season="winter"] .hex-border { background: linear-gradient(45deg, #38bdf8, #e0f2fe); }
+html[data-season="winter"] .portal-ring { border-color: rgba(186, 230, 253, 0.4); }
+html[data-season="winter"] .main-photo-wrapper { border-color: rgba(224, 242, 254, 0.55); box-shadow: 0 0 40px rgba(125, 211, 252, 0.18); }
+html[data-season="winter"] .nav-card.active .nav-card-inner { background: rgba(56, 189, 248, 0.12); }
+
+/* ---------- Panellar ---------- */
+html[data-season="winter"] :is(.stats-row, .stats-grid, .timeline-content, .skill-group-card, .info-card, .cyber-form-container, .price-card, .skill-container-card, .card-content, .badges-section, .stat-pill, .filter-panel, .cyberlab-card, .cl-channel-card, .cl-topic-card, .cl-format, .cl-benefit, .cl-faq-item, .cl-final, .github-cta, .empty-state) {
+    background-color: var(--w-panel);
+    background-image: none;
+    border-color: var(--w-line);
+    backdrop-filter: none;
+}
+
+html[data-season="winter"] .price-card.featured { border-color: var(--w-ice); }
+
+/* Ustiga qor qo'ngan panellar */
+html[data-season="winter"] :is(.stats-row, .stats-grid, .cyber-form-container, .price-card, .card-content, .cyberlab-card, .cl-channel-card, .cl-topic-card, .cl-final, .github-cta) {
+    background-image: var(--w-cap);
+    background-repeat: repeat-x;
+    background-position: 0 -1px;
+}
+
+/* Har bir kartada qor chizig'i boshqacha tushsin */
+html[data-season="winter"] [class*="col-"]:nth-child(even) :is(.price-card, .card-content, .cl-topic-card) { background-position-x: 70px; }
+html[data-season="winter"] [class*="col-"]:nth-child(3n) :is(.price-card, .card-content, .cl-topic-card) { background-position-x: 125px; }
+
+/* ---------- Qorni yoqish/o'chirish tugmasi ---------- */
+html[data-season="winter"] .snow-toggle { display: flex !important; color: var(--w-frost); cursor: pointer; }
+html[data-season="winter"].snow-off .snow-toggle { opacity: 0.55; }
+
+@media (max-width: 768px) {
+    /* Zich kartalarda qor matnga tegmasin */
+    html[data-season="winter"] :is(.stats-row, .stats-grid, .card-content, .cyber-form-container) { padding-top: 30px; }
+    /* Qor tugmasi qo'shilgani uchun ism pastga tushmasin, kerak bo'lsa qisqarsin */
+    html[data-season="winter"] .top-bar .breadcrumb { flex-wrap: nowrap; }
+    html[data-season="winter"] .bg-visuals::after { height: 260px; background-size: auto 260px; }
+}
+
+/* Harakatni kamaytirishni so'ragan foydalanuvchiga qor yog'maydi, tugma ham kerak emas */
+@media (prefers-reduced-motion: reduce) {
+    html[data-season="winter"] .snow-canvas { display: none; }
+    html[data-season="winter"] .snow-toggle { display: none !important; }
+}
