@@ -101,7 +101,7 @@ html[data-season="winter"] :is(.highlight, .stat-num, .section-heading, .badges-
 html[data-season="winter"] .cl-lead strong { color: var(--w-frost); }
 
 /* ---------- Yorliqlar ---------- */
-html[data-season="winter"] :is(.cyber-badge, .page-badge, .cl-badge, .cl-chips span, .cyberlab-topics span, .category-chip, .timeline-tags span, .timeline-period, .cyberlab-social, .cyberlab-btn, .nav-card-cyberlab .nav-icon) {
+html[data-season="winter"] :is(.cyber-badge, .page-badge, .cl-badge, .cl-chips span, .cyberlab-topics span, .category-chip, .timeline-tags span, .timeline-period:not(.current), .cyberlab-social, .cyberlab-btn, .nav-card-cyberlab .nav-icon) {
     background: rgba(56, 189, 248, 0.12);
     border-color: rgba(125, 211, 252, 0.34);
     color: var(--w-frost);
