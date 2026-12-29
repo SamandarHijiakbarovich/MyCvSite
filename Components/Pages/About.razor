@@ -35,8 +35,8 @@
                     ustida ishlaganman.
                 </p>
 
-                <div class="action-buttons d-flex gap-3">
-                    <a href="files/SamandarResume.pdf" download="SamandarResume.pdf"
+                <div class="action-buttons d-flex flex-wrap gap-3">
+                    <a href="Files/SamandarResume.pdf" download="Samandar_Mamasoatov_CV_UZ.pdf"
                        class="btn-cyber-primary text-decoration-none">
                         <i class="fas fa-shield-alt me-2"></i> CV YUKLAB OLISH
                     </a>
@@ -44,6 +44,11 @@
                         <i class="fas fa-terminal me-2"></i> BOG'LANISH
                     </button>
                 </div>
+                <p class="cv-other-langs">
+                    CV boshqa tillarda:
+                    <a href="Files/SamandarResume_EN.pdf" download="Samandar_Mamasoatov_CV_EN.pdf" lang="en">English</a>
+                    <a href="Files/SamandarResume_RU.pdf" download="Samandar_Mamasoatov_CV_RU.pdf" lang="ru">Русский</a>
+                </p>
             </div>
 
             <div class="col-lg-5 order-1 order-lg-2 mb-5 mb-lg-0 text-center">
@@ -98,12 +103,20 @@
                                     <h4 class="timeline-title">Ma'lumotlar tahlilchisi va dasturchi</h4>
                                     <span class="timeline-company">Surxondaryo viloyati Statistika boshqarmasi</span>
                                 </div>
-                                <span class="timeline-period current">Hozirgi ish joyi</span>
+                                <span class="timeline-period current">07.2026 — Hozir</span>
                             </div>
                             <p class="timeline-desc">
-                                Statistik ma'lumotlarni qayta ishlash va tahlil qilish, shu ishlar uchun
-                                dasturiy yechimlar ishlab chiqish.
+                                Hisobotlarni qoidalar bo'yicha avtomatik tekshiradigan Inspector-Robot va hamkasblarim
+                                har kuni ishlatadigan Excel Yordamchi dasturini yaratdim. 723 ta mahalla kesimidagi
+                                svodkalarni VBA makroslari bilan avtomatlashtirdim.
                             </p>
+                            <div class="timeline-tags">
+                                <span>Python</span>
+                                <span>Playwright</span>
+                                <span>FastAPI</span>
+                                <span>pandas</span>
+                                <span>Excel VBA</span>
+                            </div>
                         </div>
                     </div>
 
@@ -177,6 +190,19 @@
                                 <span>Redis</span>
                                 <span>SQL Server</span>
                                 <span>LINQ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div>
+                                    <h4 class="timeline-title">C# dasturchi (amaliyot)</h4>
+                                    <span class="timeline-company">Itransition</span>
+                                </div>
+                                <span class="timeline-period">03.2024 — 04.2024</span>
                             </div>
                         </div>
                     </div>
@@ -313,6 +339,18 @@
         margin-right: 10px;
         box-shadow: 0 0 10px #818cf8;
         animation: pulse 2s infinite;
+    }
+
+    .cv-other-langs {
+        margin: 16px 0 0;
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+
+    .cv-other-langs a {
+        margin-left: 10px;
+        color: #a5b4fc;
+        font-weight: 600;
     }
 
     /* Buttons */

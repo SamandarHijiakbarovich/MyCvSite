@@ -28,7 +28,7 @@ wwwroot/
   css/         app.css, portfolio.css
   images/      my-photo.*, projects/*.webp (loyiha muqovalari), og-*.jpg
   js/          app.js, aboutPage.js, skillbar.js
-  Files/       SamandarResume.pdf
+  Files/       SamandarResume.pdf (UZ), _EN, _RU
 ```
 
 ### SEO va ijtimoiy tarmoq teglari

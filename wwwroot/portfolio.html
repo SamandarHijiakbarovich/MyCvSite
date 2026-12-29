@@ -1267,10 +1267,18 @@ section.active { display: block; animation: fadeUp .5s ease; }
                       <div class="tl-job">Ma'lumotlar tahlilchisi va dasturchi</div>
                       <div class="tl-company">Surxondaryo viloyati Statistika boshqarmasi</div>
                     </div>
-                    <span class="tl-period now">Hozirgi ish joyi</span>
+                    <span class="tl-period now">07.2026 — Hozir</span>
                   </div>
-                  <p class="tl-desc">Statistik ma'lumotlarni qayta ishlash va tahlil qilish, shu ishlar uchun
-                    dasturiy yechimlar ishlab chiqish.</p>
+                  <p class="tl-desc">Hisobotlarni qoidalar bo'yicha avtomatik tekshiradigan Inspector-Robot va hamkasblarim
+                    har kuni ishlatadigan Excel Yordamchi dasturini yaratdim. 723 ta mahalla kesimidagi
+                    svodkalarni VBA makroslari bilan avtomatlashtirdim.</p>
+                  <div class="tl-tags">
+                    <span class="tl-tag">Python</span>
+                    <span class="tl-tag">Playwright</span>
+                    <span class="tl-tag">FastAPI</span>
+                    <span class="tl-tag">pandas</span>
+                    <span class="tl-tag">Excel VBA</span>
+                  </div>
                 </div>
               </div>
 
@@ -1339,6 +1347,19 @@ section.active { display: block; animation: fadeUp .5s ease; }
                 </div>
               </div>
 
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-box">
+                  <div class="tl-top">
+                    <div>
+                      <div class="tl-job">C# dasturchi (amaliyot)</div>
+                      <div class="tl-company">Itransition</div>
+                    </div>
+                    <span class="tl-period">03.2024 — 04.2024</span>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
 
@@ -1395,7 +1416,7 @@ section.active { display: block; animation: fadeUp .5s ease; }
             </div>
 
             <div style="margin-top:1.4rem;">
-              <a href="files/SamandarResume.pdf" download class="btn btn-primary" style="width:100%;justify-content:center;">
+              <a href="Files/SamandarResume.pdf" download="Samandar_Mamasoatov_CV_UZ.pdf" class="btn btn-primary" style="width:100%;justify-content:center;">
                 <i class="fas fa-file-download"></i> CV YUKLAB OLISH
               </a>
             </div>
@@ -1907,7 +1928,7 @@ function submitForm(e) {
 // ── CV Download ──────────────────────────────────────────
 function downloadCV() {
   const a = document.createElement('a');
-  a.href = 'files/SamandarResume.pdf';
+  a.href = 'Files/SamandarResume.pdf';
   a.download = 'SamandarMamasoatov-CV.pdf';
   a.click();
 }

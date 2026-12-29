@@ -124,14 +124,18 @@
         <div class="sidebar-bottom">
             @if (!IsCollapsed)
             {
-                <a href="files/SamandarResume.pdf" download class="cv-download-btn">
+                <a href="Files/SamandarResume.pdf" download="Samandar_Mamasoatov_CV_UZ.pdf" class="cv-download-btn">
                     <i class="fas fa-file-download"></i>
                     <span>CV yuklab olish</span>
                 </a>
+                <div class="cv-langs">
+                    <a href="Files/SamandarResume_EN.pdf" download="Samandar_Mamasoatov_CV_EN.pdf" lang="en">English</a>
+                    <a href="Files/SamandarResume_RU.pdf" download="Samandar_Mamasoatov_CV_RU.pdf" lang="ru">Русский</a>
+                </div>
             }
             else
             {
-                <a href="files/SamandarResume.pdf" download class="cv-download-btn collapsed-btn" title="CV yuklab olish">
+                <a href="Files/SamandarResume.pdf" download="Samandar_Mamasoatov_CV_UZ.pdf" class="cv-download-btn collapsed-btn" title="CV yuklab olish">
                     <i class="fas fa-file-download"></i>
                 </a>
             }
@@ -499,6 +503,31 @@
         transform: translateY(-3px);
         box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45);
         color: white;
+    }
+
+    /* CV ning boshqa tillari */
+    .cv-langs {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .cv-langs a {
+        flex: 1;
+        padding: 7px 0;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--c-text);
+        text-decoration: none;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        transition: var(--trans);
+    }
+
+    .cv-langs a:hover {
+        border-color: var(--c-accent);
     }
 
     .cv-download-btn.collapsed-btn {
