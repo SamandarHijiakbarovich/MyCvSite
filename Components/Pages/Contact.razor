@@ -29,7 +29,7 @@
                         <div class="info-icon-box"><i class="fas fa-at"></i></div>
                         <div>
                             <h4>Email</h4>
-                            <a href="mailto:mamasoatovsamandar@gmail.com">mamasoatovsamandar@gmail.com</a>
+                            <a href="mailto:mamasoatovsamandar5@gmail.com">mamasoatovsamandar5@gmail.com</a>
                         </div>
                     </div>
 
@@ -76,7 +76,7 @@
                     <div class="social-mini-box mt-4">
                         <a href="https://github.com/SamandarHijiakbarovich" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
                         <a href="https://t.me/CyberLabCode" target="_blank" rel="noopener" title="CyberLab kanali"><i class="fab fa-telegram"></i></a>
-                        <a href="mailto:mamasoatovsamandar@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="mailto:mamasoatovsamandar5@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
                     </div>
                 </div>
             </div>
@@ -86,13 +86,16 @@
                     <EditForm Model="@contactModel" OnValidSubmit="@HandleValidSubmit">
                         <DataAnnotationsValidator />
 
-                        @if (showSuccess)
+                        @if (gmailUrl is not null)
                         {
-                            <div class="success-notify animate__animated animate__flipInX">
-                                <div class="icon-circle"><i class="fas fa-check"></i></div>
+                            <div class="success-notify" role="status">
+                                <div class="icon-circle"><i class="fas fa-envelope-open-text"></i></div>
                                 <div>
-                                    <h5>Xabar muvaffaqiyatli yuborildi!</h5>
-                                    <p>Tez orada xavfsiz kanal orqali sizga javob beraman.</p>
+                                    <h5>Xat tayyor, endi uni yuboring</h5>
+                                    <p>
+                                        Pochta dasturingizda ochilgan xatda "Yuborish" tugmasini bosing. Ochilmadimi?
+                                        <a href="@gmailUrl" target="_blank" rel="noopener">Gmail'da ochish</a>
+                                    </p>
                                 </div>
                             </div>
                         }
@@ -133,16 +136,12 @@
                             </div>
 
                             <div class="col-12">
-                                <button type="submit" class="cyber-submit-btn" disabled="@isSubmitting">
-                                    @if (isSubmitting)
-                                    {
-                                        <span class="spinner-border spinner-border-sm me-2"></span> <span>PROCCESSING...</span>
-                                    }
-                                    else
-                                    {
-                                        <span><i class="fas fa-paper-plane me-2"></i> XABARNI YUBORISH</span>
-                                    }
+                                <button type="submit" class="cyber-submit-btn">
+                                    <span><i class="fas fa-paper-plane me-2"></i> EMAIL ORQALI YUBORISH</span>
                                 </button>
+                                <a href="https://t.me/LinuxInstructor" target="_blank" rel="noopener" class="telegram-dm-btn">
+                                    <i class="fab fa-telegram-plane"></i> Telegram'da yozish: @@LinuxInstructor
+                                </a>
                             </div>
                         </div>
                     </EditForm>
@@ -168,6 +167,7 @@
         background-image: linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
         background-size: 40px 40px;
         z-index: 0;
+        pointer-events: none;
     }
 
     .glow-orb {
@@ -337,6 +337,30 @@
         }
 
     /* Success Notify */
+    .telegram-dm-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 14px;
+        padding: 15px;
+        border: 1px solid rgba(41, 169, 235, 0.5);
+        border-radius: 15px;
+        background: rgba(41, 169, 235, 0.12);
+        color: #7dd3fc;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .telegram-dm-btn:hover {
+        background: rgba(41, 169, 235, 0.25);
+        color: #fff;
+    }
+
+    .success-notify a { color: #fff; font-weight: 700; }
+    .success-notify .icon-circle { flex-shrink: 0; }
+
     .success-notify {
         background: rgba(16, 185, 129, 0.1);
         border: 1px solid #10b981;
@@ -388,25 +412,21 @@
 
 @code {
     private ContactModel contactModel = new ContactModel();
-    private bool isSubmitting = false;
-    private bool showSuccess = false;
+    private const string Email = "mamasoatovsamandar5@gmail.com";
+    private string? gmailUrl;
 
+    // Xat mehmonning o'z pochtasidan ketadi: tayyor xatni ochamiz, yuborishni mehmon bosadi.
     private async Task HandleValidSubmit()
     {
-        if (isSubmitting) return;
-        isSubmitting = true;
+        var subject = Uri.EscapeDataString(string.IsNullOrWhiteSpace(contactModel.Subject)
+            ? $"Saytdan xabar: {contactModel.Name}"
+            : contactModel.Subject);
+        var message = contactModel.Message.ReplaceLineEndings("\r\n");
+        var body = Uri.EscapeDataString(
+            $"{message}\r\n\r\n{contactModel.Name}\r\n{contactModel.Email}");
 
-        try
-        {
-            // Backend'ga yuborish simulyatsiyasi
-            await Task.Delay(1500);
-            showSuccess = true;
-            contactModel = new ContactModel();
-        }
-        finally
-        {
-            isSubmitting = false;
-        }
+        gmailUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Email}&su={subject}&body={body}";
+        await JSRuntime.InvokeVoidAsync("open", $"mailto:{Email}?subject={subject}&body={body}", "_self");
     }
 
     public class ContactModel

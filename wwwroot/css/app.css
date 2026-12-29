@@ -1426,3 +1426,6 @@ h1:focus-visible {
         box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
         transform: translateY(-5px);
     }
+
+/* === QISHKI MAVZU: qor tugmasi boshqa fasllarda yashirin (css/winter.css uni ochadi) === */
+.snow-toggle { display: none !important; }

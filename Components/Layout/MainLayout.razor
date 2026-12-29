@@ -124,14 +124,18 @@
         <div class="sidebar-bottom">
             @if (!IsCollapsed)
             {
-                <a href="files/SamandarResume.pdf" download class="cv-download-btn">
+                <a href="Files/SamandarResume.pdf" download="Samandar_Mamasoatov_CV_UZ.pdf" class="cv-download-btn">
                     <i class="fas fa-file-download"></i>
                     <span>CV yuklab olish</span>
                 </a>
+                <div class="cv-langs">
+                    <a href="Files/SamandarResume_EN.pdf" download="Samandar_Mamasoatov_CV_EN.pdf" lang="en">English</a>
+                    <a href="Files/SamandarResume_RU.pdf" download="Samandar_Mamasoatov_CV_RU.pdf" lang="ru">Русский</a>
+                </div>
             }
             else
             {
-                <a href="files/SamandarResume.pdf" download class="cv-download-btn collapsed-btn" title="CV yuklab olish">
+                <a href="Files/SamandarResume.pdf" download="Samandar_Mamasoatov_CV_UZ.pdf" class="cv-download-btn collapsed-btn" title="CV yuklab olish">
                     <i class="fas fa-file-download"></i>
                 </a>
             }
@@ -151,6 +155,11 @@
                 <span class="page-name">Samandar Mamasoatov</span>
             </div>
             <div class="top-actions">
+                @* Faqat qishki mavzuda ko'rinadi (css/winter.css) *@
+                <button class="action-btn snow-toggle" onclick="window.toggleSnow?.()" type="button"
+                        title="Qorni yoqish / o'chirish" aria-label="Qorni yoqish yoki o'chirish">
+                    <i class="fas fa-snowflake"></i>
+                </button>
                 <a href="https://t.me/CyberLabCode" target="_blank" rel="noopener"
                    class="action-btn cyberlab-btn" title="CyberLab — IT kompaniyamiz rasmiy Telegram kanali">
                     <i class="fab fa-telegram"></i>
@@ -162,7 +171,7 @@
                 <a href="https://t.me/LinuxInstructor" target="_blank" rel="noopener" class="action-btn act-tg" title="Telegram (shaxsiy)">
                     <i class="fab fa-telegram-plane"></i>
                 </a>
-                <a href="mailto:mamasoatovsamandar@gmail.com" class="action-btn" title="Email">
+                <a href="mailto:mamasoatovsamandar5@gmail.com" class="action-btn" title="Email">
                     <i class="fas fa-envelope"></i>
                 </a>
             </div>
@@ -494,6 +503,31 @@
         transform: translateY(-3px);
         box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45);
         color: white;
+    }
+
+    /* CV ning boshqa tillari */
+    .cv-langs {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .cv-langs a {
+        flex: 1;
+        padding: 7px 0;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--c-text);
+        text-decoration: none;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        transition: var(--trans);
+    }
+
+    .cv-langs a:hover {
+        border-color: var(--c-accent);
     }
 
     .cv-download-btn.collapsed-btn {
