@@ -1394,7 +1394,7 @@ section.active { display: block; animation: fadeUp .5s ease; }
                 <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
                 <div>
                   <div class="info-label">Telefon</div>
-                  <div class="info-value"><a href="tel:+998901234567">+998 90 123 45 67</a></div>
+                  <div class="info-value"><a href="tel:+998937650083">+998 93 765 00 83</a></div>
                 </div>
               </div>
               <div class="info-item">
@@ -1770,7 +1770,7 @@ section.active { display: block; animation: fadeUp .5s ease; }
                 <div class="c-icon"><i class="fas fa-phone-alt"></i></div>
                 <div>
                   <div class="c-label">Telefon</div>
-                  <div class="c-value"><a href="tel:+998901234567">+998 90 123 45 67</a></div>
+                  <div class="c-value"><a href="tel:+998937650083">+998 93 765 00 83</a></div>
                 </div>
               </div>
 
@@ -1819,9 +1819,10 @@ section.active { display: block; animation: fadeUp .5s ease; }
             <div class="form-success" id="form-success">
               <i class="fas fa-check-circle" style="font-size:1.4rem;color:var(--green);"></i>
               <div>
-                <strong>Xabar yuborildi!</strong>
+                <strong>Xat tayyor, endi uni yuboring</strong>
                 <p style="font-size:.85rem;color:var(--text3);margin-top:3px;">
-                  Tez orada siz bilan bog'lanaman.
+                  Pochta dasturingizda ochilgan xatda "Yuborish" tugmasini bosing. Ochilmadimi?
+                  <a id="gmail-link" style="color:inherit;font-weight:700;text-decoration:underline;" href="#" target="_blank" rel="noopener">Gmail'da ochish</a>
                 </p>
               </div>
             </div>
@@ -1830,28 +1831,32 @@ section.active { display: block; animation: fadeUp .5s ease; }
               <div class="form-row">
                 <div>
                   <label class="form-label">Ismingiz</label>
-                  <input class="form-input" type="text" placeholder="Sardor..." required />
+                  <input class="form-input" id="c-name" type="text" placeholder="Sardor..." required />
                 </div>
                 <div>
                   <label class="form-label">Email</label>
-                  <input class="form-input" type="email" placeholder="sardor@mail.com" required />
+                  <input class="form-input" id="c-email" type="email" placeholder="sardor@mail.com" required />
                 </div>
               </div>
 
               <div class="form-group">
                 <label class="form-label">Mavzu</label>
-                <input class="form-input" type="text" placeholder="Loyiha taklifi / Konsultatsiya" />
+                <input class="form-input" id="c-subject" type="text" placeholder="Loyiha taklifi / Konsultatsiya" />
               </div>
 
               <div class="form-group">
                 <label class="form-label">Xabar</label>
-                <textarea class="form-textarea" placeholder="Xabaringizni bu yerga yozing..." required minlength="10"></textarea>
+                <textarea class="form-textarea" id="c-message" placeholder="Xabaringizni bu yerga yozing..." required minlength="10"></textarea>
               </div>
 
               <div class="form-group">
                 <button type="submit" class="submit-btn" id="submit-btn">
-                  <i class="fas fa-paper-plane"></i> XABARNI YUBORISH
+                  <i class="fas fa-paper-plane"></i> EMAIL ORQALI YUBORISH
                 </button>
+                <a class="btn btn-outline" href="https://t.me/LinuxInstructor" target="_blank" rel="noopener"
+                   style="width:100%;justify-content:center;margin-top:12px;">
+                  <i class="fab fa-telegram-plane"></i> Telegram'da yozish: @LinuxInstructor
+                </a>
               </div>
             </form>
           </div>
@@ -1911,18 +1916,18 @@ window.addEventListener('scroll', () => {
 });
 
 // ── Contact form ─────────────────────────────────────────
+// Xat mehmonning o'z pochtasidan ketadi: tayyor xatni ochamiz, yuborishni mehmon bosadi.
 function submitForm(e) {
   e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuborilmoqda...';
-  setTimeout(() => {
-    document.getElementById('contact-form').style.display = 'none';
-    const success = document.getElementById('form-success');
-    success.classList.add('show');
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> XABARNI YUBORISH';
-  }, 1500);
+  const [name, email, subject, message] = ['c-name', 'c-email', 'c-subject', 'c-message']
+    .map(id => document.getElementById(id).value.trim());
+  const to = 'mamasoatovsamandar5@gmail.com';
+  const su = encodeURIComponent(subject || `Saytdan xabar: ${name}`);
+  const body = encodeURIComponent(`${message}\n\n${name}\n${email}`.replace(/\r?\n/g, '\r\n'));
+  document.getElementById('gmail-link').href =
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+  document.getElementById('form-success').classList.add('show');
+  window.open(`mailto:${to}?subject=${su}&body=${body}`, '_self');
 }
 
 // ── CV Download ──────────────────────────────────────────
